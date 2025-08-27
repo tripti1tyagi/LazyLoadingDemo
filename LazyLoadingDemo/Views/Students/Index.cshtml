@@ -1,0 +1,36 @@
+﻿@model IEnumerable<LazyLoadingDemo.Models.Students>
+
+@{
+    ViewBag.Title = "Students";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Students</h2>
+
+<div id="studentContainer">
+    @Html.Partial("_StudentList", Model)
+</div>
+<br />
+<button id="loadMoreBtn" class="btn btn-primary">Load More</button>
+
+
+
+    @section Scripts {
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script>
+        var currentPage = 1;
+
+        $("#loadMoreBtn").click(function () {
+            currentPage++;
+            $.get("@Url.Action("LoadMore", "Students")", { page: currentPage }, function (data) {
+                if (data.trim().length === 0) {   // length check
+                    $("#loadMoreBtn").hide();     // ab button gaayab ho jayega
+                } else {
+                    $("#studentContainer").append(data);
+                }
+            });
+        });
+        </script>
+    }
+
+

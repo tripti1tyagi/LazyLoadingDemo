@@ -1,0 +1,14 @@
+﻿
+@model IEnumerable<LazyLoadingDemo.Models.Students>
+
+<ul class="list-group">
+    @foreach (var student in Model)
+    {
+        <li class="list-group-item">
+            <b>@student.Name</b>
+            <br />
+            <!-- Lazy Loading Demo: Courses tabhi load honge jab unhe access karenge -->
+            Courses Count: @student.Courses.Count
+        </li>
+    }
+</ul>
